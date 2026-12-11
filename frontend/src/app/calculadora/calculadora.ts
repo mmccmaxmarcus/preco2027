@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ItemForm, SimulacaoResponse } from '../core/models';
+import { ItemForm, SimulacaoEnvio, SimulacaoResponse } from '../core/models';
 import { PdfService } from '../core/pdf.service';
 import { SimulacaoService } from '../core/simulacao.service';
 
@@ -46,6 +46,7 @@ export class Calculadora {
 
   readonly comprando = signal(false);
   readonly pedidoMensagem = signal<string | null>(null);
+  private readonly ultimaEntrada = signal<SimulacaoEnvio | null>(null);
 
   readonly totalAtual = computed(() =>
     this.itens().reduce((total, item) => total + (Number(item.precoAtual) || 0), 0),
@@ -106,17 +107,18 @@ export class Calculadora {
     }
 
     const aliquota = this.aliquotaPersonalizada();
+    const entrada: SimulacaoEnvio = {
+      regime: this.regime(),
+      versaoRegra: aliquota == null ? this.versaoRegra() : null,
+      aliquotaPersonalizada: aliquota == null ? null : aliquota / 100,
+      margemDesejada: this.margem() / 100,
+      itens,
+    };
+
     this.carregando.set(true);
     try {
-      const resposta = await firstValueFrom(
-        this.service.simular({
-          regime: this.regime(),
-          versaoRegra: aliquota == null ? this.versaoRegra() : null,
-          aliquotaPersonalizada: aliquota == null ? null : aliquota / 100,
-          margemDesejada: this.margem() / 100,
-          itens,
-        }),
-      );
+      const resposta = await firstValueFrom(this.service.simular(entrada));
+      this.ultimaEntrada.set(entrada);
       this.resultado.set(resposta);
     } catch (erro) {
       this.erro.set(this.mensagemErro(erro));
@@ -180,7 +182,11 @@ export class Calculadora {
     this.comprando.set(true);
     try {
       const pedido = await firstValueFrom(
-        this.service.criarPedido({ email: this.lead().email, cnpj: this.lead().cnpj }),
+        this.service.criarPedido({
+          email: this.lead().email,
+          cnpj: this.lead().cnpj,
+          simulacao: this.ultimaEntrada() ?? undefined,
+        }),
       );
       if (pedido.checkoutUrl) {
         window.location.href = pedido.checkoutUrl;

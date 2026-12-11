@@ -22,8 +22,21 @@ spring:
   h2:
     console:
       enabled: false
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASS:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
 
 app:
+  url: ${APP_URL:http://localhost:8080}
+  mail:
+    from: ${MAIL_FROM:no-reply@preco2027.com.br}
+  relatorio:
+    token-dias: ${RELATORIO_TOKEN_DIAS:7}
   pagamento:
     valor-relatorio: ${VALOR_RELATORIO:197.00}
     link-checkout: ${CHECKOUT_LINK:}

@@ -6,5 +6,6 @@ public record PedidoStatusResponse(
         Long id,
         String status,
         BigDecimal valor,
-        boolean pago) {
+        boolean pago,
+        String downloadUrl) {
 }

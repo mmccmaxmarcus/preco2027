@@ -55,9 +55,18 @@ export interface LeadRequest {
   empresa: string | null;
 }
 
+export interface SimulacaoEnvio {
+  regime: string;
+  versaoRegra: string | null;
+  aliquotaPersonalizada: number | null;
+  margemDesejada: number;
+  itens: ItemRequest[];
+}
+
 export interface PedidoRequest {
   email: string;
   cnpj: string;
+  simulacao?: SimulacaoEnvio;
 }
 
 export interface PedidoResponse {
@@ -72,4 +81,5 @@ export interface PedidoStatusResponse {
   status: 'PENDENTE' | 'PAGO' | 'ENTREGUE' | 'CANCELADO';
   valor: number;
   pago: boolean;
+  downloadUrl?: string;
 }

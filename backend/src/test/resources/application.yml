@@ -8,8 +8,18 @@ spring:
     hibernate:
       ddl-auto: create-drop
     open-in-view: false
+  mail:
+    host: ""
+    port: 587
+    username: ""
+    password: ""
 
 app:
+  url: http://localhost:8080
+  mail:
+    from: no-reply@teste.local
+  relatorio:
+    token-dias: 7
   pagamento:
     valor-relatorio: 197.00
     link-checkout: ""

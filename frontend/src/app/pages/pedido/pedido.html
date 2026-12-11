@@ -11,9 +11,17 @@
     @if (p.pago) {
       <p class="status pago">Pagamento confirmado</p>
       <p class="sub">
-        Tudo certo! Enviaremos o relatório completo para o e-mail informado na compra. Se
-        quiser, você já pode baixar o diagnóstico gratuito na calculadora.
+        Tudo certo! Enviamos o relatório completo para o e-mail informado na compra. Você também
+        pode baixar agora:
       </p>
+
+      @if (p.downloadUrl) {
+        <div class="acoes-resultado">
+          <a class="primario" [href]="p.downloadUrl">Baixar relatório (PDF)</a>
+          <a class="secundario" [href]="p.downloadUrl + '/csv'">Baixar planilha (CSV)</a>
+        </div>
+        <p class="nota">O link expira em alguns dias. Guarde o PDF e a planilha.</p>
+      }
     } @else if (p.status === 'CANCELADO') {
       <p class="status cancelado">Pagamento não concluído</p>
       <p class="sub">

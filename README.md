@@ -93,10 +93,42 @@ redirecionamento. O frontend acompanha em `/pedido/:id`.
 Sem `ASAAS_API_KEY`, a API usa o fallback manual (`CHECKOUT_LINK` / `PIX_CHAVE`) e registra o
 pedido para contato.
 
+## E-mail e entrega do relatório
+
+E-mail transacional via **SMTP** (funciona com Brevo, Resend, SES — só muda o `.env`):
+
+```bash
+MAIL_HOST=smtp-relay.brevo.com
+MAIL_PORT=587
+MAIL_USER=<login>
+MAIL_PASS=<chave SMTP>
+MAIL_FROM=relatorio@preco2027.com.br
+APP_URL=https://api.preco2027.com.br
+RELATORIO_TOKEN_DIAS=7
+```
+
+O domínio precisa estar autenticado no provedor (SPF, DKIM e DMARC). No Brevo:
+*Settings → Senders, Domains & Dedicated IPs → Domains*.
+
+Quando o webhook confirma o pagamento, o backend:
+
+1. marca o pedido como `PAGO`;
+2. gera um **token de download** (32 bytes, validade `RELATORIO_TOKEN_DIAS`);
+3. envia e-mail com os links do PDF e do CSV;
+4. devolve `downloadUrl` em `GET /api/pedidos/{id}`.
+
+Rotas de entrega (protegidas pelo token):
+
+- `GET /api/relatorios/{token}` → PDF completo (resumo, plano por produto, cenários, recomendações)
+- `GET /api/relatorios/{token}/csv` → planilha para o contador
+
+O relatório é gerado **no backend**, a partir da simulação guardada no pedido — não confia em
+valores enviados pelo cliente.
+
 ## Testes
 
 ```bash
-cd backend && JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 mvn test   # 25 testes
+cd backend && JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 mvn test   # 33 testes
 cd frontend && npm test
 ```
 
@@ -107,9 +139,11 @@ cd frontend && npm test
 | POST | `/api/simulacao` | cálculo por produto |
 | GET | `/api/regras` | tabela versionada 2026–2028 |
 | POST | `/api/leads` | captura com validação de CNPJ |
-| POST | `/api/pedidos` | cria pedido + checkout |
-| GET | `/api/pedidos/{id}` | status (`PENDENTE`/`PAGO`/`CANCELADO`) |
+| POST | `/api/pedidos` | cria pedido + checkout (guarda a simulação) |
+| GET | `/api/pedidos/{id}` | status + `downloadUrl` quando pago |
 | POST | `/api/webhooks/asaas` | eventos do Asaas |
+| GET | `/api/relatorios/{token}` | PDF do relatório |
+| GET | `/api/relatorios/{token}/csv` | planilha do relatório |
 
 ### Premissas do cálculo
 

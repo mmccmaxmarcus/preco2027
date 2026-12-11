@@ -3,6 +3,7 @@ package br.com.reformapreco.api;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,10 +27,17 @@ public class WebhookController {
 
     private final PedidoRepository repository;
     private final AsaasProperties asaas;
+    private final EmailService emailService;
+    private final int tokenDias;
 
-    public WebhookController(PedidoRepository repository, AsaasProperties asaas) {
+    public WebhookController(PedidoRepository repository,
+                             AsaasProperties asaas,
+                             EmailService emailService,
+                             @Value("${app.relatorio.token-dias:7}") int tokenDias) {
         this.repository = repository;
         this.asaas = asaas;
+        this.emailService = emailService;
+        this.tokenDias = tokenDias;
     }
 
     @PostMapping("/asaas")
@@ -47,8 +55,15 @@ public class WebhookController {
 
         if (checkoutId != null) {
             repository.findByAsaasCheckoutId(checkoutId).ifPresent(pedido -> {
+                boolean pagoAgora = false;
                 switch (tipo) {
-                    case "CHECKOUT_PAID" -> pedido.marcarPago();
+                    case "CHECKOUT_PAID" -> {
+                        if (pedido.getStatus() != Pedido.Status.PAGO) {
+                            pedido.marcarPago();
+                            pedido.gerarToken(tokenDias);
+                            pagoAgora = true;
+                        }
+                    }
                     case "CHECKOUT_CANCELED", "CHECKOUT_EXPIRED" -> pedido.cancelar();
                     default -> {
                         return;
@@ -56,6 +71,10 @@ public class WebhookController {
                 }
                 repository.save(pedido);
                 log.info("Pedido {} atualizado pelo evento {}", pedido.getId(), tipo);
+
+                if (pagoAgora) {
+                    emailService.enviarRelatorio(pedido, pedido.getDownloadToken());
+                }
             });
         }
 

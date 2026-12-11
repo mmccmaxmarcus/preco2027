@@ -204,7 +204,8 @@ public class RelatorioService {
             documento.add(espaco());
             Paragraph nota = new Paragraph(
                     "Simulação. As alíquotas de referência são estimativas e mudam por lei. "
-                            + "Este relatório não substitui a apuração contábil; confirme a alíquota com seu contador.",
+                            + "O cálculo considera apenas o efeito \"por fora\" de IBS/CBS; ICMS, ISS e créditos "
+                            + "sobre compras não entram na conta. Este relatório não substitui a apuração contábil.",
                     pequena);
             documento.add(nota);
 

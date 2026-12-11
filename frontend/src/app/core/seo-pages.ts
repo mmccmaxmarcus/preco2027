@@ -63,7 +63,7 @@ export const SEO_PAGES: SeoPage[] = [
       {
         pergunta: 'Qual alíquota devo usar?',
         resposta:
-          'O ideal é a alíquota informada pelo seu contador. Se ainda não tiver, use a referência de 2027 como estimativa e trate o resultado como um cenário, não como valor fiscal.',
+          'Para 2027, a referência fixada pelo Senado foi de 10,5% (CBS de 10,4% mais IBS de teste de 0,1%). Ainda assim, use a alíquota que o seu contador informar: ela muda por regime, reduções setoriais e destino da operação.',
       },
       {
         pergunta: 'O cálculo vale para o Simples Nacional?',
@@ -161,14 +161,14 @@ export const SEO_PAGES: SeoPage[] = [
       {
         titulo: 'Como o crédito é formado',
         paragrafos: [
-          'O valor do tributo destacado na operação é o crédito do comprador. Se o preço é 111,30 com alíquota de 11,3%, o crédito é 11,30 — desde que o comprador esteja no regime que permite apropriação.',
+          'O valor do tributo destacado na operação é o crédito do comprador. Se o preço é 110,50 com alíquota de 10,5%, o crédito é 10,50 — desde que o comprador esteja no regime que permite apropriação.',
           'Na calculadora, o crédito aparece na coluna "Crédito p/ cliente PJ". Ele é calculado sobre o líquido desejado, não sobre o preço bruto.',
         ],
       },
       {
         titulo: 'Por que isso importa na negociação',
         paragrafos: [
-          'Se você vende para outra empresa, o preço relevante para ela é o preço líquido de crédito. Um reajuste de 11,3% pode não representar aumento de custo para o cliente, dependendo do regime tributário dele.',
+          'Se você vende para outra empresa, o preço relevante para ela é o preço líquido de crédito. Um reajuste de 10,5% pode não representar aumento de custo para o cliente, dependendo do regime tributário dele.',
           'Mostrar esse número no orçamento reduz a objeção de preço e diferencia quem entende a reforma de quem só repassou o percentual.',
         ],
       },

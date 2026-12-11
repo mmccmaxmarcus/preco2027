@@ -10,21 +10,21 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class CalculadoraPrecoTest {
 
-    private static final BigDecimal CBS_MAIS_IBS = new BigDecimal("0.113");
+    private static final BigDecimal CBS_MAIS_IBS = new BigDecimal("0.105");
 
     @Test
-    @DisplayName("custo 80 e margem 20% geram preco 111,30 com credito de 11,30")
+    @DisplayName("custo 80 e margem 20% geram preco 110,50 com credito de 10,50")
     void calculoBasico() {
         ItemCalculo item = new ItemCalculo("Camiseta", new BigDecimal("80.00"), new BigDecimal("100.00"));
 
         ResultadoItem r = CalculadoraPreco.calcular(item, CBS_MAIS_IBS, new BigDecimal("0.20"));
 
         assertThat(r.liquidoDesejado()).isEqualByComparingTo("100.00");
-        assertThat(r.precoSugerido()).isEqualByComparingTo("111.30");
-        assertThat(r.creditoComprador()).isEqualByComparingTo("11.30");
-        assertThat(r.liquidoAtual()).isEqualByComparingTo("89.85");
-        assertThat(r.margemAtualPercentual()).isEqualByComparingTo("0.1096");
-        assertThat(r.variacaoPercentual()).isEqualByComparingTo("0.1130");
+        assertThat(r.precoSugerido()).isEqualByComparingTo("110.50");
+        assertThat(r.creditoComprador()).isEqualByComparingTo("10.50");
+        assertThat(r.liquidoAtual()).isEqualByComparingTo("90.50");
+        assertThat(r.margemAtualPercentual()).isEqualByComparingTo("0.1160");
+        assertThat(r.variacaoPercentual()).isEqualByComparingTo("0.1050");
     }
 
     @Test
@@ -34,8 +34,8 @@ class CalculadoraPrecoTest {
 
         ResultadoItem r = CalculadoraPreco.calcular(item, CBS_MAIS_IBS, new BigDecimal("0.20"));
 
-        // 100 / (1 - 0,113) = 112,74
-        assertThat(r.precoEquivalentePorDentro()).isEqualByComparingTo("112.74");
+        // 100 / (1 - 0,105) = 111,73
+        assertThat(r.precoEquivalentePorDentro()).isEqualByComparingTo("111.73");
         assertThat(r.precoEquivalentePorDentro()).isGreaterThan(r.precoSugerido());
     }
 

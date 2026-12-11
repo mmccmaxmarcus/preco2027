@@ -40,10 +40,10 @@ class SimulacaoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.regime").value("SIMPLES_HIBRIDO"))
                 .andExpect(jsonPath("$.versaoRegra").value("2027"))
-                .andExpect(jsonPath("$.aliquotaTotal").value(0.113))
-                .andExpect(jsonPath("$.itens[0].precoSugerido").value(111.3))
-                .andExpect(jsonPath("$.itens[0].creditoComprador").value(11.3))
-                .andExpect(jsonPath("$.itens[0].variacaoPercentual").value(0.113));
+                .andExpect(jsonPath("$.aliquotaTotal").value(0.105))
+                .andExpect(jsonPath("$.itens[0].precoSugerido").value(110.5))
+                .andExpect(jsonPath("$.itens[0].creditoComprador").value(10.5))
+                .andExpect(jsonPath("$.itens[0].variacaoPercentual").value(0.105));
     }
 
     @Test

@@ -214,8 +214,9 @@ public class EmailService {
                           <hr style="border:0; border-top:1px solid #e3e7ec; margin:0 0 16px 0;">
                           <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:1.65;
                                     color:#8a94a1;">
-                            Simulação. As alíquotas de referência são estimativas e mudam por lei. Este relatório
-                            não substitui a apuração contábil; confirme a alíquota com seu contador.
+                            Simulação. As alíquotas de referência são estimativas e mudam por lei. O cálculo
+                            considera apenas o efeito "por fora" de IBS/CBS; ICMS, ISS e créditos não entram na
+                            conta. Este relatório não substitui a apuração contábil.
                           </p>
                           <p style="margin:10px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:11px;
                                     color:#8a94a1;">

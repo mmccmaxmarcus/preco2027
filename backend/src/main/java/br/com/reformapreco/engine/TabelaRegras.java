@@ -7,10 +7,16 @@ import java.util.List;
 /**
  * Tabela de referencia versionada.
  *
- * <p>Atencao: os valores de 2027 em diante sao <b>estimativas</b> baseadas na
- * aliquota de referencia discutida publicamente. A fonte da verdade e sempre a
- * aliquota informada pelo contador do cliente. A API aceita aliquota
- * personalizada justamente para isso.</p>
+ * <p><b>Fonte da verdade:</b> a aliquota informada pelo contador do cliente. A API aceita
+ * aliquota personalizada justamente por isso.</p>
+ *
+ * <p>Valores de 2027: CBS de 10,4% (referencia de 10,5% fixada pelo Senado na Resolucao
+ * nº 61/2026, menos 0,1 ponto do art. 347 da LC 214/2025) somada ao IBS de teste de 0,1%
+ * (0,05% estadual + 0,05% municipal, art. 344). Total: 10,5%.</p>
+ *
+ * <p>O modelo considera apenas o efeito "por fora" de IBS/CBS. ICMS e ISS continuam em vigor
+ * ate 2032 e nao entram nesta conta; reducoes de aliquota por setor e creditos sobre compras
+ * tambem nao. Use como direcao, nao como apuracao.</p>
  */
 public final class TabelaRegras {
 
@@ -19,13 +25,13 @@ public final class TabelaRegras {
     private static final List<RegraTributaria> REGRAS = List.of(
             new RegraTributaria("2026", LocalDate.of(2026, 1, 1),
                     new BigDecimal("0.0090"), new BigDecimal("0.0010"),
-                    "Ano de teste: CBS 0,9% e IBS 0,1%, compensaveis com PIS/COFINS."),
+                    "Ano de teste: CBS 0,9% e IBS 0,1%, compensaveis com PIS/COFINS (ADCT art. 125)."),
             new RegraTributaria("2027", LocalDate.of(2027, 1, 1),
-                    new BigDecimal("0.1120"), new BigDecimal("0.0010"),
-                    "CBS cheia (estimativa de referencia) e IBS em teste a 0,1%. PIS/COFINS extintos."),
+                    new BigDecimal("0.1040"), new BigDecimal("0.0010"),
+                    "CBS 10,4% (referencia de 10,5% da Resolucao 61/2026, menos 0,1 p.p.) + IBS de teste 0,1%."),
             new RegraTributaria("2028", LocalDate.of(2028, 1, 1),
-                    new BigDecimal("0.1120"), new BigDecimal("0.0010"),
-                    "CBS cheia e IBS em teste a 0,1%. A partir de 2029 a aliquota varia por ente: informe manualmente.")
+                    new BigDecimal("0.1040"), new BigDecimal("0.0010"),
+                    "Estimativa: referencia de 2027 mantida. O Senado fixa a de 2028 no fim de 2027; de 2029 em diante, informe a aliquota.")
     );
 
     private TabelaRegras() {

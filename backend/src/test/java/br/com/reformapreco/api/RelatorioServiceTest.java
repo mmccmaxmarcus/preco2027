@@ -51,7 +51,7 @@ class RelatorioServiceTest {
 
         assertThat(csv).contains("Camiseta");
         assertThat(csv).contains("Caneca");
-        assertThat(csv).contains("111,30");
+        assertThat(csv).contains("110,50");
         assertThat(csv).contains("TOTAL");
     }
 
@@ -62,8 +62,8 @@ class RelatorioServiceTest {
 
         assertThat(dados.itens()).hasSize(2);
         assertThat(dados.totalAtual()).isEqualByComparingTo("140.00");
-        assertThat(dados.totalSugerido()).isEqualByComparingTo("153.04");
-        assertThat(dados.variacaoPonderada()).isGreaterThan(new BigDecimal("0.09"));
+        assertThat(dados.totalSugerido()).isEqualByComparingTo("151.94");
+        assertThat(dados.variacaoPonderada()).isGreaterThan(new BigDecimal("0.08"));
     }
 
     @Test

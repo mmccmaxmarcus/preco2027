@@ -11,10 +11,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class TabelaRegrasTest {
 
     @Test
-    @DisplayName("versao 2027 soma 11,3%")
+    @DisplayName("versao 2027 soma 10,5%")
     void aliquota2027() {
         assertThat(TabelaRegras.porVersao("2027").aliquotaTotal())
-                .isEqualByComparingTo("0.1130");
+                .isEqualByComparingTo("0.1050");
     }
 
     @Test

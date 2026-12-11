@@ -157,6 +157,25 @@ liquido_desejado = custo / (1 - margem)
 
 `precoEquivalentePorDentro` mostra o comparativo com a lógica antiga (ICMS/ISS por dentro).
 
+## Fontes e limites do cálculo
+
+**Alíquotas:**
+
+- **2026** — ano de teste: CBS 0,9% + IBS 0,1%, compensáveis com PIS/COFINS (ADCT art. 125; LC 214/2025, arts. 343, 346 e 348).
+- **2027** — CBS de **10,4%** (referência de **10,5%** fixada pelo Senado na **Resolução nº 61/2026**, menos 0,1 p.p. do art. 347) + IBS de teste **0,1%** (art. 344). Total: **10,5%**.
+- **2028** — **estimativa**: referência de 2027 mantida. O Senado fixa a de 2028 no fim de 2027.
+
+**O que o modelo NÃO considera** (por isso ele é um simulador de direção, não apuração):
+
+- ICMS e ISS, que continuam em vigor até 2032;
+- créditos sobre compras e a não cumulatividade da cadeia;
+- reduções setoriais (30%, 60%, alíquota zero) e regimes específicos;
+- Imposto Seletivo, Zona Franca de Manaus e split payment;
+- particularidades do Simples Nacional/DAS.
+
+A alíquota informada manualmente sempre substitui a tabela. Antes de usar comercialmente, valide a
+tabela e o modelo com um contador.
+
 ## Antes de publicar
 
 - Trocar `https://preco2027.com.br` por seu domínio em `frontend/src/app/core/seo-pages.ts`,

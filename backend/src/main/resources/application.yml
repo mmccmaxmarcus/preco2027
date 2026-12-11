@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: reformapreco-api
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+  jackson:
+    default-property-inclusion: non_null
+  datasource:
+    url: jdbc:h2:file:./data/reformapreco;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  pagamento:
+    valor-relatorio: ${VALOR_RELATORIO:197.00}
+    link-checkout: ${CHECKOUT_LINK:}
+    pix-chave: ${PIX_CHAVE:}
+    frontend-url: ${FRONTEND_URL:http://localhost:4200}
+    asaas:
+      api-key: ${ASAAS_API_KEY:}
+      base-url: ${ASAAS_BASE_URL:https://api.asaas.com/v3}
+      webhook-token: ${ASAAS_WEBHOOK_TOKEN:}

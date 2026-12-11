@@ -1,0 +1,265 @@
+<section class="card calc" id="calculadora">
+  <h2>Calculadora de preço</h2>
+
+  <div class="grade">
+    <label class="campo">
+      <span>Regime tributário</span>
+      <select
+        [ngModel]="regime()"
+        (ngModelChange)="regime.set($event)"
+        [ngModelOptions]="{ standalone: true }"
+      >
+        @for (r of regimes; track r.valor) {
+          <option [value]="r.valor">{{ r.rotulo }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="campo">
+      <span>Versão da regra</span>
+      <select
+        [ngModel]="versaoRegra()"
+        (ngModelChange)="versaoRegra.set($event)"
+        [disabled]="aliquotaPersonalizada() !== null"
+        [ngModelOptions]="{ standalone: true }"
+      >
+        @for (v of versoes; track v.valor) {
+          <option [value]="v.valor">{{ v.rotulo }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="campo">
+      <span>Alíquota total (%) <em>opcional</em></span>
+      <input
+        type="number"
+        min="0"
+        max="99"
+        step="0.01"
+        placeholder="ex.: 26,5"
+        [ngModel]="aliquotaPersonalizada()"
+        (ngModelChange)="aliquotaPersonalizada.set(normalizarNumero($event))"
+        [ngModelOptions]="{ standalone: true }"
+      />
+    </label>
+
+    <label class="campo">
+      <span>Margem desejada (%)</span>
+      <input
+        type="number"
+        min="0"
+        max="99"
+        step="1"
+        [ngModel]="margem()"
+        (ngModelChange)="margem.set(normalizarNumero($event) ?? 0)"
+        [ngModelOptions]="{ standalone: true }"
+      />
+    </label>
+  </div>
+
+  <p class="dica">
+    Tem a alíquota que seu contador passou? Preencha acima: ela substitui a tabela de referência.
+  </p>
+
+  <table class="itens">
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Custo (R$)</th>
+        <th>Preço atual (R$)</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of itens(); track $index) {
+        <tr>
+          <td>
+            <input
+              type="text"
+              [ngModel]="item.descricao"
+              (ngModelChange)="atualizarTexto($index, 'descricao', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </td>
+          <td>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [ngModel]="item.custo"
+              (ngModelChange)="atualizarNumero($index, 'custo', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </td>
+          <td>
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              [ngModel]="item.precoAtual"
+              (ngModelChange)="atualizarNumero($index, 'precoAtual', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </td>
+          <td>
+            <button
+              type="button"
+              class="icone"
+              (click)="remover($index)"
+              [disabled]="itens().length === 1"
+              aria-label="Remover produto"
+            >
+              ×
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="acoes">
+    <button type="button" class="secundario" (click)="adicionar()">+ Produto</button>
+    <button type="button" class="primario" (click)="calcular()" [disabled]="carregando()">
+      {{ carregando() ? 'Calculando…' : 'Calcular preço' }}
+    </button>
+  </div>
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+</section>
+
+@if (resultado(); as r) {
+  <section class="card resultado">
+    <div class="cabecalho-resultado">
+      <h2>Resultado</h2>
+      <span class="selo">Alíquota usada: {{ percentual(r.aliquotaTotal) }} ({{ r.versaoRegra }})</span>
+    </div>
+    <p class="obs">{{ r.observacaoRegra }}</p>
+
+    <div class="rolagem">
+      <table class="tabela-resultado">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Preço atual</th>
+            <th>Preço sugerido</th>
+            <th>Variação</th>
+            <th>Crédito p/ cliente PJ</th>
+            <th>Margem hoje</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of r.itens; track item.descricao) {
+            <tr>
+              <td>{{ item.descricao }}</td>
+              <td>{{ moeda(item.precoAtual) }}</td>
+              <td class="destaque">{{ moeda(item.precoSugerido) }}</td>
+              <td
+                [class.sobe]="item.variacaoPercentual > 0"
+                [class.desce]="item.variacaoPercentual < 0"
+              >
+                {{ percentual(item.variacaoPercentual) }}
+              </td>
+              <td>
+                @if (desbloqueado()) {
+                  {{ moeda(item.creditoComprador) }}
+                } @else {
+                  <span class="bloqueado">•••</span>
+                }
+              </td>
+              <td>
+                @if (desbloqueado()) {
+                  {{ percentual(item.margemAtualPercentual) }}
+                } @else {
+                  <span class="bloqueado">•••</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (!desbloqueado()) {
+      <div class="portao">
+        <h3>Libere o diagnóstico completo</h3>
+        <p>
+          Veja o crédito que o cliente PJ recupera, a margem atual de cada produto e baixe o PDF
+          com a recomendação. Sem custo.
+        </p>
+
+        <div class="grade-form">
+          <label>
+            Nome
+            <input
+              type="text"
+              placeholder="Seu nome"
+              [ngModel]="lead().nome"
+              (ngModelChange)="atualizarLead('nome', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </label>
+          <label>
+            E-mail
+            <input
+              type="email"
+              placeholder="voce@empresa.com.br"
+              [ngModel]="lead().email"
+              (ngModelChange)="atualizarLead('email', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </label>
+          <label>
+            CNPJ
+            <input
+              type="text"
+              inputmode="numeric"
+              placeholder="00.000.000/0000-00"
+              [ngModel]="lead().cnpj"
+              (ngModelChange)="atualizarLead('cnpj', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </label>
+          <label>
+            Empresa <em>opcional</em>
+            <input
+              type="text"
+              placeholder="Nome da empresa"
+              [ngModel]="lead().empresa"
+              (ngModelChange)="atualizarLead('empresa', $event)"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </label>
+        </div>
+
+        <button type="button" class="primario" (click)="liberar()" [disabled]="salvandoLead()">
+          {{ salvandoLead() ? 'Liberando…' : 'Liberar diagnóstico' }}
+        </button>
+
+        @if (erroLead()) {
+          <p class="erro">{{ erroLead() }}</p>
+        }
+      </div>
+    } @else {
+      <div class="acoes-resultado">
+        <button type="button" class="primario" (click)="baixarPdf()">
+          Baixar PDF do diagnóstico
+        </button>
+        <button type="button" class="secundario" (click)="comprar()" [disabled]="comprando()">
+          {{ comprando() ? 'Abrindo…' : 'Relatório completo — ' + moeda(precoRelatorio) }}
+        </button>
+      </div>
+
+      @if (pedidoMensagem()) {
+        <p class="info">{{ pedidoMensagem() }}</p>
+      }
+    }
+
+    <p class="nota">
+      O preço sugerido mantém a margem desejada sobre o custo. "Crédito p/ cliente PJ" é o
+      tributo destacado que o comprador pode apropriar. Simulação — não substitui a apuração do
+      seu contador.
+    </p>
+  </section>
+}

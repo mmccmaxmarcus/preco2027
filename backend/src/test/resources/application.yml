@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  pagamento:
+    valor-relatorio: 197.00
+    link-checkout: ""
+    pix-chave: ""
+    frontend-url: http://localhost:4200
+    asaas:
+      api-key: ""
+      base-url: https://api.asaas.com/v3
+      webhook-token: ""

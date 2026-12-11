@@ -1,0 +1,64 @@
+<section class="hero">
+  <p class="tag">Reforma tributária · IBS/CBS</p>
+  <h1>Seu preço de tabela sobrevive a 2027?</h1>
+  <p class="sub">
+    Descubra, produto por produto, quanto reajustar para manter a margem quando a CBS entrar
+    cheia — e quanto de crédito seu cliente PJ passa a ver.
+  </p>
+  <a class="cta" href="#calculadora">Simular agora — grátis</a>
+  <p class="micro">Sem cadastro para calcular · até 3 produtos · resultado na hora</p>
+</section>
+
+<app-calculadora />
+
+<section class="guias">
+  <h2>Guias da reforma</h2>
+  <div class="grade-guias">
+    @for (pagina of paginas; track pagina.slug) {
+      <a class="guia-card" [routerLink]="'/' + pagina.slug">
+        <span class="guia-kicker">{{ pagina.kicker }}</span>
+        <strong>{{ pagina.h1 }}</strong>
+        <span class="guia-link">Ler e simular →</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Perguntas frequentes</h2>
+
+  <details>
+    <summary>Por que meu preço de tabela precisa subir em 2027?</summary>
+    <p>
+      Com a CBS e o IBS, o tributo passa a ser calculado "por fora" do preço, em vez de embutido
+      como no ICMS e no ISS. Para manter a mesma margem líquida, o valor de venda precisa ser
+      reajustado na proporção da alíquota.
+    </p>
+  </details>
+
+  <details>
+    <summary>O que é o Simples Híbrido?</summary>
+    <p>
+      É a opção em que a empresa continua no Simples Nacional, mas apura IBS e CBS pelo regime
+      regular. Isso muda a formação de preço e o crédito que o cliente recebe.
+    </p>
+  </details>
+
+  <details>
+    <summary>O que significa "crédito para o cliente PJ"?</summary>
+    <p>
+      É o tributo destacado na nota, que o comprador pessoa jurídica pode apropriar como
+      crédito. Mostrar esse valor ajuda a explicar por que um reajuste pode não encarecer a
+      compra para o cliente.
+    </p>
+  </details>
+
+  <details>
+    <summary>A calculadora substitui meu contador?</summary>
+    <p>
+      Não. Ela simula preço e margem. A apuração e a alíquota aplicável ao seu caso devem ser
+      confirmadas pelo seu contador — e você pode informar essa alíquota diretamente na
+      calculadora.
+    </p>
+  </details>
+</section>

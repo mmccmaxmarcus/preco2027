@@ -1,0 +1,39 @@
+<section class="pedido">
+  <p class="tag">Pedido</p>
+
+  @if (erro()) {
+    <h1>Pedido não encontrado</h1>
+    <p class="sub">{{ erro() }}</p>
+    <a class="cta" routerLink="/">Voltar para a calculadora</a>
+  } @else if (pedido(); as p) {
+    <h1>Pedido #{{ p.id }}</h1>
+
+    @if (p.pago) {
+      <p class="status pago">Pagamento confirmado</p>
+      <p class="sub">
+        Tudo certo! Enviaremos o relatório completo para o e-mail informado na compra. Se
+        quiser, você já pode baixar o diagnóstico gratuito na calculadora.
+      </p>
+    } @else if (p.status === 'CANCELADO') {
+      <p class="status cancelado">Pagamento não concluído</p>
+      <p class="sub">
+        O checkout foi cancelado ou expirou. Você pode gerar um novo pedido na calculadora.
+      </p>
+    } @else {
+      <p class="status pendente">Aguardando confirmação</p>
+      <p class="sub">
+        Estamos verificando o pagamento. Se você acabou de pagar, a confirmação pode levar alguns
+        segundos — esta página atualiza sozinha.
+      </p>
+    }
+
+    <dl class="resumo">
+      <div><dt>Valor</dt><dd>{{ p.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) }}</dd></div>
+      <div><dt>Situação</dt><dd>{{ p.status }}</dd></div>
+    </dl>
+
+    <a class="secundario" routerLink="/">Voltar para a calculadora</a>
+  } @else {
+    <p class="sub">Carregando pedido…</p>
+  }
+</section>

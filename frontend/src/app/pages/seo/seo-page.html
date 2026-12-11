@@ -1,0 +1,40 @@
+<article class="seo">
+  <p class="tag">{{ pagina.kicker }}</p>
+  <h1>{{ pagina.h1 }}</h1>
+  <p class="sub">{{ pagina.intro }}</p>
+
+  @for (secao of pagina.secoes; track secao.titulo) {
+    <section class="seo-bloco">
+      <h2>{{ secao.titulo }}</h2>
+      @for (paragrafo of secao.paragrafos; track $index) {
+        <p>{{ paragrafo }}</p>
+      }
+    </section>
+  }
+
+  <app-calculadora />
+
+  <section class="faq">
+    <h2>Perguntas frequentes</h2>
+    @for (item of pagina.faq; track item.pergunta) {
+      <details>
+        <summary>{{ item.pergunta }}</summary>
+        <p>{{ item.resposta }}</p>
+      </details>
+    }
+  </section>
+
+  <nav class="guias">
+    <h2>Outros guias</h2>
+    <div class="grade-guias">
+      @for (outra of outras; track outra.slug) {
+        <a class="guia-card" [routerLink]="'/' + outra.slug">
+          <span class="guia-kicker">{{ outra.kicker }}</span>
+          <strong>{{ outra.h1 }}</strong>
+          <span class="guia-link">Ler e simular →</span>
+        </a>
+      }
+    </div>
+    <p class="voltar"><a routerLink="/">← Voltar para a calculadora</a></p>
+  </nav>
+</article>

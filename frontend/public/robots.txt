@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preco2027.com.br/sitemap.xml

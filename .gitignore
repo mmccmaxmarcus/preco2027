@@ -1,0 +1,21 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+
+node_modules/
+dist/
+.angular/
+.cache/
+
+.idea/
+.vscode/
+*.iml
+
+.env
+.env.local
+*.local.properties
+
+# banco H2 local
+data/
+backend/data/
